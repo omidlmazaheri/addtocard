@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>سبد خرید با تخفیف</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vazir-font/23.0.0/Farsi-Digits/font-face-FD.min.css">
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      font-family: vazir fd;
+    }
+  </style>
+  
+</head>
+<body>
+  <h3>محصولات</h3>
+  <ul id="productList"></ul>
+
+  <h3>سبد خرید</h3>
+  <ul id="cartList"></ul>
+  <p id="demo"></p>
+
+  <script>
+    const products = [
+      { name: "کتاب", price: 100000 },
+      { name: "خودکار", price: 20000 },
+      { name: "دفتر", price: 50000 }
+    ];
+
+    const cart = [];
+    const discountRate = 0.15;
+
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      products.forEach((product, index) => {
+        const item = document.createElement("li");
+        item.innerHTML = `${product.name} - ${product.price} تومان 
+          <button onclick="addToCart(${index})">افزودن به سبد</button>`;
+        list.appendChild(item);
+      });
+    }
+
+    function addToCart(index) {
+      cart.push(products[index]);
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      const cartList = document.getElementById("cartList");
+      cartList.innerHTML = "";
+      cart.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ${item.price} تومان`;
+        cartList.appendChild(li);
+      });
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const finalPrice = total * (1 - discountRate);
+      document.getElementById("demo").innerText = `مبلغ نهایی پس از تخفیف: ${finalPrice.toFixed(0)} تومان`;
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
